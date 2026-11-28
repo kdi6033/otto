@@ -25,17 +25,45 @@
 ## ✅ AI와 함께 프로그램하기
 
 이 저장소에는 **AI가 읽는 안내서**([AGENTS.md](AGENTS.md))가 들어 있습니다. 로봇의 핀, 함수, 지켜야 할 규칙이 정리되어 있어서, AI에게 이 저장소를 알려 주면 내 로봇에 맞는 프로그램을 만들어 줍니다.
-두 가지 방법이 있습니다. 처음이라면 A부터 해 보세요.
+두 가지 방법이 있습니다. Claude Code를 쓸 수 있으면 **방법 A**를, 처음이거나 무료로 시작하려면 **방법 B**를 해 보세요.
 
-| | 방법 A: 채팅 (초급용) | 방법 B: Claude Code (중급용) |
+| | 방법 A: Claude Code (중급용) | 방법 B: 채팅 (초급용) |
 |---|---|---|
-| 도구 | claude.ai (ChatGPT, Gemini도 가능) + Arduino IDE | VS Code + Claude Code |
-| 하는 일 | AI가 코드를 주면 내가 복사해서 업로드 | AI가 코드 작성, 컴파일, 업로드까지 직접 |
-| 오류가 나면 | 오류 메시지를 복사해서 AI에게 붙여 넣기 | AI가 스스로 고침 |
-| 요금 | 무료 요금제로 시작 가능 | Claude 유료 요금제(Pro 이상) |
-| 추천 | 처음 시작하는 사람 | 여러 기능을 만들어 보고 싶은 학생, 동호인 |
+| 도구 | VS Code + Claude Code | claude.ai (ChatGPT, Gemini도 가능) + Arduino IDE |
+| 하는 일 | AI가 코드 작성, 컴파일, 업로드까지 직접 | AI가 코드를 주면 내가 복사해서 업로드 |
+| 오류가 나면 | AI가 스스로 고침 | 오류 메시지를 복사해서 AI에게 붙여 넣기 |
+| 요금 | Claude 유료 요금제(Pro 이상) | 무료 요금제로 시작 가능 |
+| 추천 | 여러 기능을 만들어 보고 싶은 학생, 동호인 | 처음 시작하는 사람 |
 
-### 방법 A: claude.ai 채팅으로 하기 (초급용, 가장 쉬움)
+### 🤖 방법 A: Claude Code로 하기 (중급용, AI가 업로드까지)
+
+[![유튜브 보기](https://img.shields.io/badge/%EC%9C%A0%ED%8A%9C%EB%B8%8C_%EB%B3%B4%EA%B8%B0-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/2xssJmEde6o) [**전문가의 지식을 통째로 넣어 AI 프로그램**](https://youtu.be/2xssJmEde6o)
+
+내가 설치하는 것은 **Git, VS Code, Claude Code 확장** 3개뿐입니다. 빈 폴더를 VS Code로 열고 Claude에게 아래처럼 말하면, 저장소 내려받기와 컴파일 도구·라이브러리 설치까지 Claude가 합니다.
+
+```
+https://github.com/kdi6033/i2r 읽고 i2r 개발을 도와줘
+```
+
+Claude가 **"1. 모두 다 (PLC + Otto 로봇 + 시뮬레이터·서버) ← 추천 / 2. 골라서 받기"** 를 묻습니다. 1번을 고르면 세 키트를 모두 받아 한 번에 준비합니다.
+Otto만 바로 받으려면 뒤에 붙여 말합니다: `https://github.com/kdi6033/i2r 읽고 i2r 개발을 도와줘. otto 개발 환경을 만들어 줘`
+
+Claude가 이 저장소를 받고 개발 환경을 만듭니다. 이때 내 PC에 **i2r 스킬**을 설치해 두면(Claude가 물어봄), 그다음부터는 어느 폴더에서나 **"otto 개발을 도와줘"** 라고만 말하면 됩니다.
+PLC, Otto, 시뮬레이터 모두 같은 한 줄로 시작합니다. ([i2r 안내판](https://github.com/kdi6033/i2r))
+
+> 예전 문장도 계속 됩니다: `https://github.com/kdi6033/otto 저장소를 이 폴더에 내려받고, 그 안의 CLAUDE.md를 읽은 다음 Otto 개발 환경을 만들어 줘.`
+
+그다음부터는 Claude가 [CLAUDE.md](CLAUDE.md)를 읽고 **코드 작성, 컴파일, 업로드, 시리얼 확인**까지 직접 합니다.
+나는 원하는 동작을 말하고, 로봇이 어떻게 움직였는지 알려 주기만 하면 됩니다.
+
+```
+나: "거리 센서로 15cm 안에 손이 오면 뒤로 물러나고 LED를 빨간색으로 켜 줘"
+Claude: 프로그램 작성 → 컴파일 → 업로드 → "로봇이 뒤로 물러났나요?"
+```
+
+설치부터 첫 업로드까지는 **[Claude Code로 시작하기](docs/claude-code.md)** 를 따라 하세요.
+
+### 방법 B: claude.ai 채팅으로 하기 (초급용, 가장 쉬움)
 
 **처음 한 번 준비**
 
@@ -73,39 +101,11 @@
 
 > ChatGPT, Gemini에서도 같은 문장으로 쓸 수 있습니다. 주소를 읽지 못하는 AI라면 [AGENTS.md](AGENTS.md) 내용을 복사해서 함께 붙여 넣으세요.
 
-### 방법 B: Claude Code로 하기 (중급용, AI가 업로드까지)
-
-[![유튜브 보기](https://img.shields.io/badge/%EC%9C%A0%ED%8A%9C%EB%B8%8C_%EB%B3%B4%EA%B8%B0-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/2xssJmEde6o) [**전문가의 지식을 통째로 넣어 AI 프로그램**](https://youtu.be/2xssJmEde6o)
-
-내가 설치하는 것은 **Git, VS Code, Claude Code 확장** 3개뿐입니다. 빈 폴더를 VS Code로 열고 Claude에게 아래처럼 말하면, 저장소 내려받기와 컴파일 도구·라이브러리 설치까지 Claude가 합니다.
-
-```
-https://github.com/kdi6033/i2r 읽고 i2r 개발을 도와줘
-```
-
-Claude가 **"1. 모두 다 (PLC + Otto 로봇 + 시뮬레이터·서버) ← 추천 / 2. 골라서 받기"** 를 묻습니다. 1번을 고르면 세 키트를 모두 받아 한 번에 준비합니다.
-Otto만 바로 받으려면 뒤에 붙여 말합니다: `https://github.com/kdi6033/i2r 읽고 i2r 개발을 도와줘. otto 개발 환경을 만들어 줘`
-
-Claude가 이 저장소를 받고 개발 환경을 만듭니다. 이때 내 PC에 **i2r 스킬**을 설치해 두면(Claude가 물어봄), 그다음부터는 어느 폴더에서나 **"otto 개발을 도와줘"** 라고만 말하면 됩니다.
-PLC, Otto, 시뮬레이터 모두 같은 한 줄로 시작합니다. ([i2r 안내판](https://github.com/kdi6033/i2r))
-
-> 예전 문장도 계속 됩니다: `https://github.com/kdi6033/otto 저장소를 이 폴더에 내려받고, 그 안의 CLAUDE.md를 읽은 다음 Otto 개발 환경을 만들어 줘.`
-
-그다음부터는 Claude가 [CLAUDE.md](CLAUDE.md)를 읽고 **코드 작성, 컴파일, 업로드, 시리얼 확인**까지 직접 합니다.
-나는 원하는 동작을 말하고, 로봇이 어떻게 움직였는지 알려 주기만 하면 됩니다.
-
-```
-나: "거리 센서로 15cm 안에 손이 오면 뒤로 물러나고 LED를 빨간색으로 켜 줘"
-Claude: 프로그램 작성 → 컴파일 → 업로드 → "로봇이 뒤로 물러났나요?"
-```
-
-설치부터 첫 업로드까지는 **[Claude Code로 시작하기](docs/claude-code.md)** 를 따라 하세요.
-
 ### 🔄 새 내용이 추가되면 (최신 내용 받기)
 
 이 저장소에는 새 단원과 예제가 계속 추가됩니다. 새 영상을 따라 하거나 새 단원을 시작하기 전에 아래처럼 하세요.
 
-**Claude Code로 하는 사람 (방법 B)**
+**Claude Code로 하는 사람 (방법 A)**
 
 1. VS Code에서 **처음에 열었던 그 폴더**를 엽니다.
 2. Claude에게 한 줄을 말합니다.
@@ -115,7 +115,7 @@ Claude: 프로그램 작성 → 컴파일 → 업로드 → "로봇이 뒤로 �
 3. Claude가 바뀐 파일만 받아 오고, 무엇이 새로 들어왔는지 알려 줍니다.
 4. `my_sketches` 안의 내 프로그램은 그대로 남습니다.
 
-**채팅(claude.ai)으로 하는 사람 (방법 A)**
+**채팅(claude.ai)으로 하는 사람 (방법 B)**
 
 - 할 일이 없습니다. AI가 매번 GitHub의 최신 AGENTS.md를 읽습니다.
 
