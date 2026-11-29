@@ -37,6 +37,10 @@
 
 ### 🤖 방법 A: Claude Code로 하기 (중급용, AI가 업로드까지)
 
+<div align="center">
+  <img src="https://raw.githubusercontent.com/kdi6033/i2r/main/images/claude-code-flow.svg" alt="Claude Code로 i2r 기기 AI 자동 코딩하기: 1. 처음 시작할 때 'https://github.com/kdi6033/i2r 읽고 i2r 개발을 도와줘' → 2. 새 기능이 나왔을 때 '저장소를 최신으로 업데이트해 줘' → 그다음부터는 말(음성·글)만 하면 AI가 코드 작성·컴파일·업로드까지 자동 실행" width="780" />
+</div>
+
 [![유튜브 보기](https://img.shields.io/badge/%EC%9C%A0%ED%8A%9C%EB%B8%8C_%EB%B3%B4%EA%B8%B0-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/2xssJmEde6o) [**전문가의 지식을 통째로 넣어 AI 프로그램**](https://youtu.be/2xssJmEde6o)
 
 내가 설치하는 것은 **Git, VS Code, Claude Code 확장** 3개뿐입니다. 빈 폴더를 VS Code로 열고 Claude에게 아래처럼 말하면, 저장소 내려받기와 컴파일 도구·라이브러리 설치까지 Claude가 합니다.
