@@ -57,7 +57,7 @@ description: Otto I2R 로봇(ESP32-S3 i2r-05 보드, 서보 YL/YR/RL/RR, OttoI2R
 3. 서보 핀(4~7)에 `ledcAttach`, `Servo.attach`를 직접 쓰지 않습니다. 동작은 OttoI2R 함수로 만듭니다.
    (`examples/servo_*_pulse`는 PWM 원리를 배우는 교육용 예제라서 예외입니다)
 4. **ESP32Servo 라이브러리를 쓰지 않습니다.** OttoI2R이 ESP32 기본 PWM(LEDC)으로 직접 구동하므로 함께 쓰면 충돌합니다.
-5. 엉덩이 각도의 안전 범위는 **YR 0~135도, YL 55~180도**이고 90도가 가운데입니다. 범위를 벗어나면 라이브러리가 자동으로 맞춥니다.
+5. 엉덩이 각도의 안전 범위는 **YR 0~145도, YL 45~180도**이고 90도가 가운데입니다. 범위를 벗어나면 라이브러리가 자동으로 맞춥니다.
 6. 발 속도는 **-400 ~ 400**입니다. 양수는 앞, 음수는 뒤, 0은 멈춤입니다. 걷기·굴리기 속도(velocity)는 **20~200**이고 100이 기본입니다.
 7. `rollingFront/Back/Right/Left`는 **발을 멈추지 않고 계속 돌립니다.** 멈추려면 `ottoRollFeet(0, 0);`을 부릅니다.
 8. **NVS(보드 저장 공간)를 지우거나 다른 프로그램의 값을 건드리지 않습니다.**
@@ -104,7 +104,7 @@ description: Otto I2R 로봇(ESP32-S3 i2r-05 보드, 서보 YL/YR/RL/RR, OttoI2R
 
 | 함수 | 설명 |
 |---|---|
-| `moveHip(yr, yl)` | 엉덩이 각도. 90이 가운데, YR 0~135, YL 55~180 |
+| `moveHip(yr, yl)` | 엉덩이 각도. 90이 가운데, YR 0~145, YL 45~180 |
 | `ottoRollFeet(rr, rl)` | 두 발 속도를 함께 정합니다. -400~400, 0은 멈춤 |
 | `rollRightFoot(speed)` / `rollLeftFoot(speed)` | 한쪽 발만 굴립니다. -400~400 |
 | `writeYL(angle)` / `writeYR(angle)` | 엉덩이 서보 하나를 보정된 각도로 움직입니다 |

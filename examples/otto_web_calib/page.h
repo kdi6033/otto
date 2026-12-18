@@ -136,10 +136,10 @@ const char PAGE[] PROGMEM = R"HTML(
     <button class="btn" data-act="cw" data-sec="4">걷기 4초</button></div>
 
   <div class="step"><b>5. 댄스 시험 (한 발로 설 때 엉덩이 각도)</b>
-    <div class="row" data-k="ryr" data-min="0" data-max="135" data-step="1"><label>왼발 서기 YR (도)</label></div>
-    <div class="row" data-k="ryl" data-min="55" data-max="180" data-step="1"><label>왼발 서기 YL (도)</label></div>
-    <div class="row" data-k="lyr" data-min="0" data-max="135" data-step="1"><label>오른발 서기 YR (도)</label></div>
-    <div class="row" data-k="lyl" data-min="55" data-max="180" data-step="1"><label>오른발 서기 YL (도)</label></div>
+    <div class="row" data-k="ryr" data-min="45" data-max="145" data-step="1"><label>왼발 서기 YR (도)</label></div>
+    <div class="row" data-k="ryl" data-min="45" data-max="145" data-step="1"><label>왼발 서기 YL (도)</label></div>
+    <div class="row" data-k="lyr" data-min="45" data-max="145" data-step="1"><label>오른발 서기 YR (도)</label></div>
+    <div class="row" data-k="lyl" data-min="45" data-max="145" data-step="1"><label>오른발 서기 YL (도)</label></div>
     <button class="btn" data-act="dl">왼발 댄스</button><button class="btn" data-act="dr">오른발 댄스</button><button class="btn gray" data-act="stop">정지</button></div>
 
   <div class="row">
