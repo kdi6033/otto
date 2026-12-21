@@ -167,7 +167,7 @@ void setupWeb() {
   server.on(SIM_MOTIONS_URL, HTTP_GET, [] { sendSimFile(SIM_MOTIONS, SIM_MOTIONS_LEN, SIM_MOTIONS_TYPE); });
   server.on("/info", HTTP_GET, [] {
     server.send(200, "application/json; charset=utf-8",
-                "{\"m\":\"" + wifi.mac + "\",\"t\":\"i2r-otto\",\"ver\":\"" + VERSION + "\",\"ip\":\"" + WiFi.localIP().toString() + "\"}");
+                "{\"m\":\"" + wifi.mac + "\",\"t\":\"i2r-otto\",\"ver\":\"" + VERSION + "\",\"ip\":\"" + WiFi.localIP().toString() + "\",\"no\":[\"pt\"]}");  // no: 이 예제에 없는 동작 (화면 목록에서 숨김)
   });
   server.on("/ev", HTTP_GET, [] {
     lastWebAt = millis();
