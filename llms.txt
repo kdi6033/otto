@@ -11,7 +11,7 @@ AI가 코드를 만들기 전에 꼭 알아야 할 요약:
 - ESP32Servo 라이브러리를 쓰지 않는다(충돌). 서보 핀에 ledcAttach/Servo.attach를 직접 쓰지 않는다.
 - LED 링 WS2812B 16개 = GPIO1 (FastLED). I2C SDA=18, SCL=17: OLED SH1106(U8g2), VL53L0X 거리센서, BH1750 조도센서.
 - 스피커 MAX98357A: BCLK 12, LRCLK 11, DIN 13, SD_MODE 14(HIGH=켜기). 마이크 INMP441: SCK 8, WS 10, SD 9. 배터리 전압: GPIO15 x 5.7. 스위치 SW3: GPIO16(누르면 LOW).
-- 보드: ESP32S3 Dev Module, USB CDC On Boot=Enabled, Flash 16MB, PSRAM OPI, Partition "16M Flash (3MB APP/9.9MB FATFS)", Erase All Flash=Disabled. esp32 보드 패키지 3.0 이상.
+- 보드: ESP32S3 Dev Module, USB CDC On Boot=Disabled(USB 는 CH340 칩), Flash 16MB, PSRAM OPI, Partition "16M Flash (3MB APP/9.9MB FATFS)", Erase All Flash=Disabled. esp32 보드 패키지 3.0 이상.
 - 걷다 재부팅되면 코드보다 전원(배터리) 부족을 먼저 의심한다.
 - 사용자는 초보자다. 한국어로, 전체 코드를 주고, 한 번에 한 기능씩.
 

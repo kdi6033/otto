@@ -78,7 +78,7 @@ Claude: 프로그램 작성 → 컴파일 → 업로드 → "로봇이 뒤로 �
 | 툴 메뉴 | 값 |
 |---|---|
 | 보드 | ESP32S3 Dev Module |
-| USB CDC On Boot | Enabled |
+| USB CDC On Boot | Disabled (기본값. USB 가 CH340 칩이라 켜면 시리얼 모니터에 글자가 안 나옴) |
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
 | Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |

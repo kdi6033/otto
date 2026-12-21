@@ -43,7 +43,7 @@ description: Otto I2R 로봇(ESP32-S3 i2r-05 보드, 서보 YL/YR/RL/RR, OttoI2R
 | Arduino IDE 메뉴 | 값 |
 |---|---|
 | 보드 | ESP32S3 Dev Module |
-| USB CDC On Boot | **Enabled** (켜야 시리얼 모니터에 글자가 나옴) |
+| USB CDC On Boot | **Disabled** (기본값. 보드의 USB 는 CH340 칩이라, Enabled 로 하면 시리얼 모니터에 글자가 나오지 않음) |
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
 | Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |

@@ -31,8 +31,7 @@
 // [안전] 화면이 3초 동안 말이 없으면(휴대폰 화면 꺼짐, Wi-Fi 끊김) 화면에서 시작한 동작을 멈춘다.
 //
 // [보드 설정] AGENTS.md 2장과 같음. 이 폴더의 partitions.csv(standalone 과 같은 구성: 앱 4MB + 내 동작 저장 SPIFFS)가 저절로 쓰인다.
-//   보드의 USB 가 CH340(COM 포트) 이면 USB CDC On Boot 를 Disabled 로 해야 시리얼 모니터에 글자가 나온다.
-//   FQBN 예: esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB
+//   FQBN esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB (USB 는 CH340 이라 USB CDC On Boot 는 Disabled)
 // [라이브러리] OttoI2R(1.1.1 이상), ArduinoJson 7
 
 #include <WiFi.h>

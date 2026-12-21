@@ -19,7 +19,7 @@ Otto I2R 로봇의 아두이노 프로그램을 만들 때 여기 적힌 하드�
 | 항목 | 값 |
 |---|---|
 | 보드 | **i2r-05** (ESP32-S3-WROOM-1-N16R8: 플래시 16MB, PSRAM 8MB, USB 내장) + 확장 보드 **i2r-shield-03** |
-| USB | ESP32-S3 내장 USB (USB-Serial/JTAG). 별도 USB-UART 칩 없음 |
+| USB | **CH340** USB-시리얼 칩 (ESP32-S3 의 UART0, TX 43 / RX 44 에 연결). PC 에서는 `USB-SERIAL CH340`, VID `1A86` 으로 보임. ESP32-S3 내장 USB 는 쓰지 않음 |
 | 서보 전원 | 외부 배터리 권장. USB만 쓰면 서보가 동시에 움직일 때 전압이 떨어져 보드가 재부팅됨 |
 | 회로도 | i2r-05: https://github.com/kdi6033/i2r-05 / i2r-shield-03: docs/guide.md 1.1 |
 
@@ -59,14 +59,14 @@ Otto I2R 로봇의 아두이노 프로그램을 만들 때 여기 적힌 하드�
 | Arduino IDE 메뉴 | 값 |
 |---|---|
 | 보드 | ESP32S3 Dev Module |
-| USB CDC On Boot | **Enabled** (켜야 시리얼 모니터에 글자가 나옴) |
+| USB CDC On Boot | **Disabled** (기본값. 보드의 USB 는 CH340 칩이라, Enabled 로 하면 시리얼 모니터에 글자가 나오지 않음) |
 | Flash Size | 16MB (128Mb) |
 | PSRAM | OPI PSRAM |
 | Partition Scheme | 16M Flash (3MB APP/9.9MB FATFS) |
 | Erase All Flash Before Sketch Upload | **Disabled** (꼭 끔. 켜면 보정값과 보안 정보가 지워짐) |
 
 ```
-FQBN = esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB
+FQBN = esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB
 ```
 
 - 필요한 라이브러리
@@ -247,7 +247,7 @@ arduino-cli lib install OttoI2R FastLED U8g2 Adafruit_VL53L0X BH1750
 **② 컴파일**
 
 ```bash
-arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB my_sketches/my_robot
+arduino-cli compile --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB my_sketches/my_robot
 ```
 
 오류가 나면 오류 메시지를 읽고 고친 뒤 다시 컴파일합니다. 성공할 때까지 반복합니다.
@@ -258,19 +258,20 @@ arduino-cli compile --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM
 arduino-cli board list
 ```
 
-USB로 연결한 Otto는 보통 `ESP32 Family Device` 또는 VID `303A`로 보입니다. (Windows `COM3` 같은 이름, macOS `/dev/cu.usbmodem...`)
+USB로 연결한 Otto는 `USB-SERIAL CH340` (VID `1A86`)으로 보입니다. (Windows `COM3` 같은 이름, macOS `/dev/cu.usbserial-...` 또는 `/dev/cu.wchusbserial...`)
+`arduino-cli board list`에서는 보드 이름 없이 `Serial Port (USB)`로 나올 수 있습니다. Windows는 `Get-PnpDevice -Class Ports -PresentOnly`에서 `CH340`이 들어간 포트를 고릅니다.
 포트가 여러 개면 사용자에게 USB를 뺐다 꽂게 해서 새로 생긴 포트를 고릅니다.
 
 **④ 업로드**
 
 ```bash
-arduino-cli upload -p COM5 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB my_sketches/my_robot
+arduino-cli upload -p COM5 --fqbn esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,PartitionScheme=app3M_fat9M_16MB my_sketches/my_robot
 ```
 
 **⑤ 시리얼 출력 확인** (정해진 시간만 읽고 끝남)
 
 - Windows: `powershell -ExecutionPolicy Bypass -File tools/serial-read.ps1 -Port COM5 -Seconds 10`
-- macOS/Linux: `timeout 10 arduino-cli monitor -p /dev/cu.usbmodem1101 --config baudrate=115200`
+- macOS/Linux: `timeout 10 arduino-cli monitor -p /dev/cu.usbserial-1110 --config baudrate=115200`
 
 **⑥ 사용자에게 확인 요청**: 로봇이 실제로 어떻게 움직였는지 물어보고, 그 말을 바탕으로 값을 고칩니다.
 움직임은 AI가 볼 수 없으므로 "몇 걸음 갔는지, 어느 쪽으로 휘었는지"처럼 구체적으로 물어봅니다.
@@ -281,8 +282,8 @@ arduino-cli upload -p COM5 --fqbn esp32:esp32:esp32s3:CDCOnBoot=cdc,FlashSize=16
 |---|---|
 | 걷다가 멈추고 보드가 다시 시작됨, 시리얼에 `Brownout` | **전원 부족**. 외부 배터리를 연결하고 배터리를 새것으로. 코드 문제가 아님 |
 | 한쪽으로 휘며 걷거나 굴러감 | 보정 문제. 웹 [로봇 맞추기]에서 다시 맞추게 안내 (코드에 숫자로 넣지 않음) |
-| 시리얼 모니터에 아무것도 안 나옴 | `USB CDC On Boot: Enabled`인지, 속도가 115200인지 확인 |
-| 포트가 안 보임, 업로드 실패 | i2r-05는 버튼을 누르지 않아도 자동으로 업로드됩니다. BOOT/RESET 버튼을 누르라고 안내하지 않습니다. ① **데이터 전송이 되는** USB 케이블인지 확인 (충전 전용 케이블은 포트가 안 보임) ② USB를 뺐다 다시 꽂고 `arduino-cli board list`로 포트를 다시 찾기 ③ Arduino IDE 시리얼 모니터 등 다른 프로그램이 포트를 쓰고 있으면 닫기 ④ 다른 USB 포트나 케이블로 바꿔 보기 |
+| 시리얼 모니터에 아무것도 안 나옴 | `USB CDC On Boot: Disabled`(FQBN 에 `CDCOnBoot=cdc` 가 없어야 함)인지, 속도가 115200인지 확인. Enabled 로 올렸으면 출력이 내장 USB 로 가서 CH340 포트에는 아무것도 안 나옴 → Disabled 로 다시 올림 |
+| 포트가 안 보임, 업로드 실패 | i2r-05는 버튼을 누르지 않아도 자동으로 업로드됩니다. BOOT/RESET 버튼을 누르라고 안내하지 않습니다. ① **데이터 전송이 되는** USB 케이블인지 확인 (충전 전용 케이블은 포트가 안 보임) ② USB를 뺐다 다시 꽂고 `arduino-cli board list`로 포트를 다시 찾기 ③ Arduino IDE 시리얼 모니터 등 다른 프로그램이 포트를 쓰고 있으면 닫기 ④ 다른 USB 포트나 케이블로 바꿔 보기 ⑤ 포트가 아예 안 생기면 CH340 드라이버 설치 (Windows 는 보통 자동, 안 되면 https://www.wch-ic.com/downloads/CH341SER_EXE.html, macOS 는 WCH 드라이버) |
 | `ESP32Servo` 관련 오류 | ESP32Servo를 쓰지 않습니다. OttoI2R 함수로 바꿈 |
 | 컴파일 오류 `xxx.h: No such file` | 2장 표의 라이브러리를 설치 |
 | OLED가 안 켜짐 | `Wire.begin(18, 17)`을 불렀는지, SH1106용 생성자를 썼는지 확인 |

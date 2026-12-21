@@ -4,7 +4,7 @@
 # 사용법:
 #   powershell -ExecutionPolicy Bypass -File tools/serial-read.ps1 -Port COM5 -Seconds 10
 #
-# 출력이 하나도 없으면 "USB CDC On Boot: Enabled" 로 컴파일했는지, 포트가 맞는지 확인한다.
+# 출력이 하나도 없으면 "USB CDC On Boot: Disabled" 로 컴파일했는지(FQBN 에 CDCOnBoot=cdc 가 없어야 함), 포트가 맞는지 확인한다.
 
 param(
   [Parameter(Mandatory = $true)][string]$Port,
@@ -26,7 +26,7 @@ while (-not ([System.IO.Ports.SerialPort]::GetPortNames() -contains $Port)) {
 
 $sp = New-Object System.IO.Ports.SerialPort $Port, $Baud, 'None', 8, 'One'
 $sp.Encoding = [System.Text.Encoding]::UTF8
-$sp.DtrEnable = $true     # ESP32-S3 내장 USB 는 DTR 이 켜져야 출력을 보낸다
+$sp.DtrEnable = $false    # Otto 의 USB 는 CH340: DTR, RTS 를 끈 채 열어야 보드가 다시 시작하거나 업로드 모드로 멈추지 않는다
 $sp.RtsEnable = $false
 $sp.ReadTimeout = 200
 
