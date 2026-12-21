@@ -211,6 +211,7 @@ moveHip(90, 90);              // 서 있는 자세로 돌아온다
 | otto_web_modes | 웹 조종판에 네 방향과 [걷기] [굴리기] [미끄러짐] 모드 버튼. 원의 위치로 속도가 끊김 없이 바뀜. 명령 `/move?a=wf&v=속도`, 동작 코드 12개 (가이드 4.1.2 1단계) |
 | otto_web_eyes | otto_web_modes + OLED 눈: 부팅 시 정보 5초, 움직이는 눈, 5초 정지면 잠자는 눈, Wi-Fi 없으면 찡그린 눈 (가이드 4.1.2 2단계). 4장 다음 기능은 이 예제에 덧붙인다 |
 | otto_web_calib | otto_web_eyes + [로봇 맞추기] 화면: 조립 자세(0/180도), 다리 수직(YL/YR us), 굴리기 속도, 걷기 기울기, 왼발/오른발 댄스 각도를 웹에서 맞추고 [저장 (보드)] [값 복사] [기본값으로]. 화면은 otto.local과 같은 모양(값마다 [−] [+], [앞으로 굴리기 3초] [걷기 4초])이다. 웹 화면은 `page.h`에 따로 둔다 (.ino 안의 긴 HTML 속 JavaScript를 Arduino가 C++로 잘못 읽어 `'function' does not name a type` 오류가 나기 때문) |
+| otto_web_sim | **로봇 안의 3D Otto 시뮬레이터**: `http://otto.local/sim`에서 미리 보고 확인한 뒤 로봇을 움직임. 슬라이더로 직접 움직이기, 한 자세씩 동작 만들기, 파일 저장·열기, 내 동작 저장(8칸)·재생, 걷기·굴리기 명령 미리보기, 몸 기울기 보기. 명령은 `POST /cmd`에 i2r 프로토콜 JSON(`ot`, `om`, `oc`), 답은 `GET /ev`. 화면 파일 `sim_page.h`는 i2r-server `sim/build_otto_page.py`로 만들고 직접 고치지 않음. `motion.h`, `clip.h`는 standalone 복사본. 이 폴더의 `partitions.csv`(앱 4MB + SPIFFS)가 저절로 쓰임. 3D는 휴대폰·PC에 인터넷 필요 |
 | oled_hello, oled_korean, oled_eyes, oled_sleepy_eyes | OLED 글자, 한글, 눈 그래픽 |
 | led_basic, led_effects | LED 링 색과 효과 |
 | distance_vl53l0x | 거리 센서 읽기 |
